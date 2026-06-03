@@ -1,0 +1,11 @@
+{
+  "itemGroup.mekae2infusion.main": "Mek AE2 灌注",
+  "block.mekae2infusion.infusion_converter": "灌注转换机",
+  "container.mekae2infusion.infusion_converter": "灌注转换机",
+  "description.mekae2infusion.infusion_converter": "将 Mekanism 10.5 的灌注自动化方案桥接至 10.7 的简化工作流。通过 Applied Mekanistics 将物品转换为网络灌注类型，消除复杂物流布线和灌注类型冲突问题。",
+  "screen.mekae2infusion.infusion_converter.empty": "未存储灌注",
+  "screen.mekae2infusion.infusion_converter.amount": "灌注：%s / %s mB",
+  "screen.mekae2infusion.infusion_converter.processing": "正在转换",
+  "screen.mekae2infusion.infusion_converter.standby": "待机中",
+  "screen.mekae2infusion.infusion_converter.accepts": "放入可转换为灌注的物品"
+}

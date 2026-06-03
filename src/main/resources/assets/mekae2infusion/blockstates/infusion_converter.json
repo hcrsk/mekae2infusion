@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mekae2infusion:block/infusion_converter"
+    },
+    "facing=south": {
+      "model": "mekae2infusion:block/infusion_converter",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "mekae2infusion:block/infusion_converter",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "mekae2infusion:block/infusion_converter",
+      "y": 270
+    }
+  }
+}

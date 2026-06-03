@@ -1,0 +1,11 @@
+{
+  "itemGroup.mekae2infusion.main": "Mek AE2 Infusion",
+  "block.mekae2infusion.infusion_converter": "Infusion Converter",
+  "container.mekae2infusion.infusion_converter": "Infusion Converter",
+  "description.mekae2infusion.infusion_converter": "Bridges Mekanism 10.5 infusion automation to the simplified 10.7 workflow. Converts items to network infuse types via Applied Mekanistics, eliminating complex piping and infusion type conflicts.",
+  "screen.mekae2infusion.infusion_converter.empty": "No infusion stored",
+  "screen.mekae2infusion.infusion_converter.amount": "Infusion: %s / %s mB",
+  "screen.mekae2infusion.infusion_converter.processing": "Converting",
+  "screen.mekae2infusion.infusion_converter.standby": "Standing by",
+  "screen.mekae2infusion.infusion_converter.accepts": "Insert infusion conversion input"
+}

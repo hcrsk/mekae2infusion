@@ -1,0 +1,13 @@
+{
+  "parent": "mekanism:block/machine",
+  "textures": {
+    "particle": "mekanism:block/block_steel",
+    "sides": "mekanism:block/block_steel",
+    "front": "mekanism:block/models/chemical_oxidizer",
+    "west": "mekanism:block/block_steel",
+    "east": "mekanism:block/block_steel",
+    "south": "mekanism:block/block_steel",
+    "up": "mekanism:block/block_steel",
+    "down": "mekanism:block/bottom"
+  }
+}

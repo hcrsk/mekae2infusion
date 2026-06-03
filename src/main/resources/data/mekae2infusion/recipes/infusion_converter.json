@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AQA",
+    "ROR",
+    "IFI"
+  ],
+  "key": {
+    "A": {
+      "item": "mekanism:alloy_infused"
+    },
+    "Q": {
+      "item": "ae2:certus_quartz_crystal"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "O": {
+      "item": "mekanism:ingot_osmium"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "F": {
+      "item": "mekanism:metallurgic_infuser"
+    }
+  },
+  "result": {
+    "item": "mekae2infusion:infusion_converter"
+  }
+}

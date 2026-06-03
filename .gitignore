@@ -1,0 +1,45 @@
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea
+
+# gradle
+build
+.gradle
+.gradle-home
+
+# vscode
+.vscode
+
+# other
+eclipse
+run
+run-data
+logs
+*.log
+
+# Files from Forge MDK
+forge*changelog.txt
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Java
+*.class
+hs_err_pid*
+replay_pid*
+
+# Minecraft
+saves
+crash-reports
