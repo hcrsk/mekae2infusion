@@ -1,0 +1,86 @@
+name: Temporary V5.2 build verification
+
+on:
+  push:
+    branches: ['ci/infusion-v5.2-83126a5']
+
+permissions:
+  contents: read
+
+jobs:
+  forge-build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - name: Checkout exact reviewed source
+        uses: actions/checkout@v4
+        with:
+          ref: 83126a5075cf7083268bc14dfe38da2f2d0eae3c
+          persist-credentials: false
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Verify source and wrapper version
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-evidence
+          test "$(git rev-parse HEAD)" = 83126a5075cf7083268bc14dfe38da2f2d0eae3c
+          grep -F 'gradle-8.8-bin.zip' gradle/wrapper/gradle-wrapper.properties
+          java -version 2>&1 | tee ci-evidence/java.txt
+          bash ./gradlew --no-daemon --version | tee ci-evidence/gradle.txt
+          git rev-parse HEAD > ci-evidence/source-commit.txt
+      - name: Forge build and reobfuscation
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash ./gradlew --no-daemon --console=plain --stacktrace clean build reobfJar -Pmekanism_version=10.4.16.80 2>&1 | tee ci-evidence/build.log
+      - name: Verify packaged resources and retain class evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, pathlib, zipfile
+          root = pathlib.Path('.')
+          jars = list(pathlib.Path('build/libs').glob('*.jar'))
+          assert len(jars) == 1, jars
+          jar = jars[0]
+          with zipfile.ZipFile(jar) as z:
+              assert z.testzip() is None
+              resources = {}
+              for p in sorted(pathlib.Path('src/main/resources').rglob('*')):
+                  if p.is_file():
+                      n = p.relative_to('src/main/resources').as_posix()
+                      if n not in ('META-INF/mods.toml', 'pack.mcmeta'):
+                          assert z.read(n) == p.read_bytes(), n
+                          resources[n] = hashlib.sha256(z.read(n)).hexdigest()
+              classes = {n: hashlib.sha256(z.read(n)).hexdigest() for n in z.namelist() if n.endswith('.class')}
+              assert len(classes) == 13, len(classes)
+              for n in ('META-INF/LICENSE-Mekanism.txt', 'META-INF/NOTICE-Mekanism.txt'):
+                  assert n in resources
+          report = {'source_commit': '83126a5075cf7083268bc14dfe38da2f2d0eae3c',
+                    'jar': str(jar), 'jar_sha256': hashlib.sha256(jar.read_bytes()).hexdigest(),
+                    'resources_match_source': resources, 'classes': classes,
+                    'note': 'Direct comparison with the tested V5.2 JAR remains required.'}
+          pathlib.Path('ci-evidence/package-report.json').write_text(json.dumps(report, indent=2))
+          print(json.dumps(report, indent=2))
+          PY
+          sha256sum build/libs/*.jar > ci-evidence/SHA256SUMS
+          mkdir -p ci-evidence/javap
+          jarfile="$(find build/libs -name '*.jar' -print -quit)"
+          jar tf "$jarfile" | grep '\.class$' | while read -r entry; do
+            classname="${entry%.class}"
+            javap -p -c -s -constants -classpath "$jarfile" "${classname//\//.}" > "ci-evidence/javap/${classname//\//_}.txt"
+          done
+      - name: Retain JAR and verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: infusion-v5.2-83126a5-build-evidence
+          path: |
+            build/libs/*.jar
+            ci-evidence/
+          if-no-files-found: error
+          retention-days: 30
