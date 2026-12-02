@@ -17,16 +17,25 @@ The adaptation reflects the Oxidizer model, repairs eight UV mappings, removes s
 - Tested V5.2 SHA-256: ce7df57df04b4efc70a314d432b8e261dd059dba2af72c498fc76d631d152852.
 - The source overlay ZIP SHA-256 is 6b1b26ce03aa529aa179670e6b9e31261f6aaad9f75328d9bb96fe2c754983ff. Its twelve resource files were copied exactly, including the unchanged item-model reference.
 - User reports that in-game visual, autocraft regression and persistence tests passed. These were not re-executed by the release engineer.
-- Local Minecraft screenshots 2026-12-02_11.28.10.png, 11.28.15.png, 11.28.18.png, 11.28.22.png and 11.28.25.png were inspected. Front/side and rear-port views are usable as visual evidence with captions; HUD and waypoints are visible. They do not prove active switching, crafting or persistence.
-- Gradle build: BLOCKED before compilation. Java 17 is present. Gradle 8.8 distribution download failed with UnknownHostException in the restricted attempt and IOException: Access is denied in the elevated attempt. No Gradle-built candidate or successful build is claimed.
+- Before/after preview: rendered directly from the original JAR and verified CI JAR resources, using the same camera and lighting. This is a software preview, not an in-game screenshot, and contains no player coordinates or base markers.
+- Gradle build: PASS on 2026-12-02. [GitHub Actions run 46849708385](https://github.com/hcrsk/mekae2infusion/actions/runs/46849708385) completed successfully using Temurin JDK 17.0.21.1 and Gradle Wrapper 8.8. Both `build` and `reobfJar` succeeded for source commit `83126a5075cf7083268bc14dfe38da2f2d0eae3c`, with `-Pmekanism_version=10.4.16.80`.
+- The rebuilt JAR SHA-256 is `186b7830e442476bc2b5a4a7a1cebf99424ed10f6512b8e00155615a2686ced5`. All 13 classes and all 15 files under `assets/` are byte-for-byte identical to the tested V5.2 JAR; there are no compiler differences. No entries were removed. The only other changes are the build timestamp in `META-INF/MANIFEST.MF` and the added Mekanism license and notice.
+- The [CI artifact](https://github.com/hcrsk/mekae2infusion/actions/runs/46849708385/artifacts/15588393140) contains the reobfuscated JAR, build log, resource/class hashes and class disassembly. GitHub retention ends on 2027-01-01. Artifact ZIP SHA-256: `ac03195e257631ccfdf197cc3567cbab5c356269c41372b588c0c8916f0441d1` (verified after download against GitHub's digest).
+- There are no automated Java test sources. The successful build does not replace the user-confirmed in-game tests listed above.
 - The original machine-specific Linux JDK path was removed from gradle.properties so Java 17 can be selected normally on Windows and Linux.
 
-## Build and publication gate
+## Build and review
 
 Use JDK 17. To match the tested donor runtime, run:
 
-    ./gradlew --no-daemon build -Pmekanism_version=10.4.16.80
+    ./gradlew --no-daemon clean build reobfJar -Pmekanism_version=10.4.16.80
 
-On Windows use gradlew.bat. Keep the existing dependency defaults otherwise unchanged. A successful reobfJar/build, packaged-license inspection, resource comparison against the tested V5.2 JAR, and verification of any rebuilt class differences are required before publishing the PR or a release. The supplied test JAR is a resource-patched original, not a Gradle build produced here.
+On Windows use `gradlew.bat`. Keep the existing dependency defaults otherwise unchanged.
 
-No PR or release has been published by this release-engineering step. main must remain unchanged.
+The build, reobfuscation, packaged-license inspection, resource comparison and class comparison have passed. CI is isolated on `ci/infusion-v5.2-83126a5`; its workflow is not part of this visual patch. The follow-up commit updates documentation and adds the preview only, so the built Java sources and packaged resources remain unchanged. No release is published by this change.
+
+## Before / after
+
+![Original 0.1.0 and V5.2, front and rear views](images/infusion-converter-before-after.png)
+
+Left: original 0.1.0 JAR. Right: verified V5.2 CI JAR. Both use Mekanism 1.20.1-10.4.16.80 resources where referenced. The preview renders the inactive model from packaged resources with equal framing and lighting; it is not evidence of runtime lighting, animation, crafting or persistence.
