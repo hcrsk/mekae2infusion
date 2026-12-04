@@ -40,7 +40,7 @@ def resolve(v,seen=None):
         result+=resolve(dict(file=ff,dependencies=dv["dependencies"]),seen)
     return list(dict.fromkeys(result))
 def select(name,version):
-    return next(v for v in catalog[name] if v["version"]==version)
+    return next(v for v in catalog[name]+(catalog.get("ae2_prerelease",[]) if name=="ae2" else []) if v["version"]==version)
 mek=catalog["mek"]; ae=catalog["ae2"]; ff=catalog["forge"]
 baseM=select("mek","10.4.15.75");baseA=select("ae2","15.4.9")
 def case(m,a,f="47.4.10",app=False,jei=False):
@@ -52,7 +52,7 @@ if stage=="smoke":
 elif stage=="endpoints":
     cases=[case(m,a,f,app,j) for m in [mek[0],baseM,mek[-1]] for a in [ae[0],baseA,ae[-1]] for f in [ff[0],ff[-1]] for app,j in [(False,False),(True,False),(False,True),(True,True)]]
 elif stage=="releases":
-    cases=[case(m,baseA) for m in mek]+[case(baseM,a) for a in ae]+[case(baseM,baseA,f) for f in ff]
+    cases=[case(m,baseA) for m in mek]+[case(baseM,a) for a in ae+catalog.get("ae2_prerelease",[])]+[case(baseM,baseA,f) for f in ff]
 elif stage=="cross":
     cases=[case(m,a) for m in mek for a in ae]
 cases=list({json.dumps(x,sort_keys=True):x for x in cases}.values())

@@ -53,3 +53,44 @@ for name,url in [
         print("MAVEN_PUBLISHED",name,json.dumps(numbers))
     except Exception as e:
         print("MAVEN_INVENTORY_UNAVAILABLE",name,str(e))
+
+# Cross-check Maven: a release may remain published there but be absent from Modrinth.
+# Only add URLs whose bytes were actually fetched and verified as Forge jars.
+import zipfile,io
+catalog["ae2_prerelease"]=[]
+maven_probe=[]
+for name,base,artifact_id in [
+    ("ae2","https://modmaven.dev/appeng/appliedenergistics2-forge/","appliedenergistics2-forge"),
+    ("mek","https://modmaven.dev/mekanism/Mekanism/","Mekanism")]:
+    p=OUT/(name+"-maven-metadata.xml")
+    if not p.exists(): continue
+    for node in ET.fromstring(p.read_bytes()).findall("./versioning/versions/version"):
+        version=node.text
+        if name=="ae2":
+            if not version.startswith("15."): continue
+            nums=tuple(map(int,re.findall(r"\d+",version)))
+            if nums>(15,4,10): continue
+            short=version
+        else:
+            if not version.startswith("1.20.1-10.4."): continue
+            short=version.split("-",1)[1]
+        if any(v["version"]==short for v in catalog[name]): continue
+        filename=f"{artifact_id}-{version}"+("-all" if name=="mek" else "")+".jar"
+        url=base+version+"/"+filename
+        try:
+            blob=get(url)
+            with zipfile.ZipFile(io.BytesIO(blob)) as z:
+                assert "META-INF/mods.toml" in z.namelist()
+                metadata=z.read("META-INF/mods.toml").decode()
+            entry=dict(version=short,id=None,file=dict(url=url,filename=filename,hashes={"sha256":hashlib.sha256(blob).hexdigest()}),
+                       dependencies=[],source="Maven verified bytes",prerelease="-" in short)
+            bucket="ae2_prerelease" if name=="ae2" and "-" in short else name
+            catalog[bucket].append(entry)
+            maven_probe.append(dict(version=version,url=url,status="VERIFIED_FORGE_JAR",mods_toml=metadata))
+        except Exception as e:
+            maven_probe.append(dict(version=version,url=url,status="UNAVAILABLE",error=str(e)))
+for name in ["mek","ae2","ae2_prerelease"]:
+    catalog[name].sort(key=lambda x:tuple(map(int,re.findall(r"\d+",x["version"]))))
+(OUT/"maven-probes.json").write_text(json.dumps(maven_probe,indent=2))
+(OUT/"catalog.json").write_text(json.dumps(catalog,indent=2))
+print("VERIFIED_CATALOG",json.dumps({k:[v["version"] for v in catalog[k]] for k in ["mek","ae2","ae2_prerelease"]}))
