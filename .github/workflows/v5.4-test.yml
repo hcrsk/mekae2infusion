@@ -61,6 +61,8 @@ jobs:
           echo eula=true > run-data/eula.txt
           mkdir -p run
           echo eula=true > run/eula.txt
+          mkdir -p run/gameteststructures
+          echo '{size:[5,5,5],palette:[{Name:"minecraft:air"}],blocks:[],entities:[]}' > run/gameteststructures/empty.snbt
           python3 - <<'PY'
           from pathlib import Path
           p = Path('build.gradle')
