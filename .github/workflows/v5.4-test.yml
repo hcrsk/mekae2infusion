@@ -67,6 +67,7 @@ jobs:
           text = p.read_text().replace('runtimeOnly fg.deobf(files("libs/${appmek_file}"))', 'runtimeOnly fg.deobf("local:Applied-Mekanistics:1.4.2")')
           text += """
           minecraft.runs.gameTestServer {
+              property 'forge.enabledGameTestNamespaces', 'mekae2infusion,forge'
               property 'mixin.env.remapRefMap', 'true'
               property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
           }
@@ -74,6 +75,7 @@ jobs:
           p.write_text(text)
           PY
           bash ./gradlew --no-daemon --console=plain --stacktrace createSrgToMcp runGameTestServer -Pmekanism_version=10.4.16.80 2>&1 | tee ci-evidence/gametest.log
+          grep -F 'All 2 required tests passed' ci-evidence/gametest.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
