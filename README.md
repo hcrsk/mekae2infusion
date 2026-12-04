@@ -38,9 +38,9 @@ The baseline versions above are the build/test reference. The declared loader ra
 are Mekanism `[10.4,10.5)` and AE2 `[15,16)`; these ranges do not guarantee that
 every published dependency combination works.
 
-- The original V5.4 production JAR passed 153 of 157 selected server configurations.
-  This update fixes the confirmed Mekanism 10.4.7.42 registration API incompatibility;
-  exact consolidated-binary results and controls are tracked in the report below.
+- The consolidated JAR passed **154 of 157** selected server configurations
+  (original V5.4: 153 of 157), fixing Mekanism 10.4.7.42's registration API
+  incompatibility. The three remaining non-PASS cases are documented below.
 - AE2 15.2.14 has a reproducible startup/mixin failure even without this add-on;
   use a dependency release that starts correctly (15.2.15 fixes its build problem).
 - AE2 15.0.0-alpha is below this add-on's unchanged `[15,16)` range.
