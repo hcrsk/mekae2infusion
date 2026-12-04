@@ -39,10 +39,10 @@ public class V54PersistenceTests {
     private static final String[] KEYS = {"componentUpgrade", "componentConfig", "componentEjector",
           "controlType", "Items", "EnergyContainers", "InfusionTanks"};
 
-    @GameTest(template = "forge:empty", timeoutTicks = 200)
+    @GameTest(templateNamespace = "forge", template = "empty", timeoutTicks = 200)
     public static void wrenchRoundTrip(GameTestHelper h) { roundTrip(h, true); }
 
-    @GameTest(template = "forge:empty", timeoutTicks = 200)
+    @GameTest(templateNamespace = "forge", template = "empty", timeoutTicks = 200)
     public static void breakRoundTrip(GameTestHelper h) { roundTrip(h, false); }
 
     private static void roundTrip(GameTestHelper h, boolean wrench) {
