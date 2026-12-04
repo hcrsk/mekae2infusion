@@ -51,7 +51,7 @@ jobs:
           github-token: ${{ github.token }}
           path: old-evidence/releases
       - name: Build original upstream control
-        run: bash ./gradlew --no-daemon --console=plain build reobfJar -Pmekanism_version=10.4.16.80
+        run: bash ./gradlew -Dorg.gradle.java.home="$JAVA_HOME" --no-daemon --console=plain build reobfJar -Pmekanism_version=10.4.16.80
         working-directory: control
       - name: Exact logs and native control launches
         run: python3 ci/investigate/controls.py
