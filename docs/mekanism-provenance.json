@@ -1,0 +1,78 @@
+{
+  "source_commit": "95b03e838aa94128596db42154a1527048372999",
+  "donors": [
+    {
+      "path": "assets/mekanism/models/block/chemical_oxidizer.json",
+      "sha256": "74a775ccebbc9d5a8e16ed368a70716538c8703ece8bce2244e2b276f2de5f30",
+      "git_blob": "0201100797aba89e2192fd889d069baee54f9e0d",
+      "credit": "Model by CyanideX",
+      "matches_pinned_source": false,
+      "json_semantically_identical": true
+    },
+    {
+      "path": "assets/mekanism/models/block/factory/injecting/base.json",
+      "sha256": "3fd3c924250be31483119308d945a3280b1b9c3d7874f3a1d7ae68063776f65a",
+      "git_blob": "e449a44ebbf3f76cef199b6ff976f576c0e8387b",
+      "credit": "Made by CyanideX using Blockbench",
+      "matches_pinned_source": false,
+      "json_semantically_identical": true
+    },
+    {
+      "path": "assets/mekanism/models/block/metallurgic_infuser.json",
+      "sha256": "ff9e757417a4595435cca18856a4b61327df9c0ff7622e806937c3cccb97065d",
+      "git_blob": "aed211a5721b3c2c82f8c3b59dd0f390af832e8e",
+      "credit": "Model by CyanideX",
+      "matches_pinned_source": false,
+      "json_semantically_identical": true
+    },
+    {
+      "path": "assets/mekanism/textures/block/models/chemical_oxidizer.png",
+      "sha256": "e10a28f2892e374e4481faa4b9e37607e202e1e3efa462b6d59525a3f7ca5904",
+      "git_blob": "64b4ccf3bc18836d98fe3bf6e0ad3a6fb2349f25",
+      "credit": null,
+      "matches_pinned_source": true
+    },
+    {
+      "path": "assets/mekanism/textures/block/models/chemical_oxidizer_elements.png",
+      "sha256": "5e54d3aed38d6a7458ef6a05ccbabad74b4f2e1645a51dfaca6bb6be98ffaaef",
+      "git_blob": "36ee6c6c44553f45217d54fb26922a1a2243a66e",
+      "credit": null,
+      "matches_pinned_source": true
+    },
+    {
+      "path": "assets/mekanism/textures/block/models/metallurgic_infuser.png",
+      "sha256": "c3087605c7cd2b97974742de3401e280577d7ff4a129d0c6dd3da810a0f7c0a4",
+      "git_blob": "58946d64bc395097a04167bd6a3d57a3a255ef7e",
+      "credit": null,
+      "matches_pinned_source": true
+    },
+    {
+      "path": "assets/mekanism/textures/block/models/ports.png",
+      "sha256": "a5073ab8582759f2008cadedd9cf26823b7f97889ee07b21c0c175540af051b4",
+      "git_blob": "facfabf1ed4ca2b54f21412a8edb10f79ab9bcfe",
+      "credit": null,
+      "matches_pinned_source": true
+    },
+    {
+      "path": "assets/mekanism/textures/block/models/ports_large.png",
+      "sha256": "87070a01d78367d6fe28a76562df05d50c828d8f795c35ab5b33b0ab06267eea",
+      "git_blob": "776be7900a4ea7d836027f99612ce366346da001",
+      "credit": null,
+      "matches_pinned_source": true
+    },
+    {
+      "path": "assets/mekanism/textures/block/models/ports_large_led.png",
+      "sha256": "8f321a920dfcd3dd86fbb54b404132ec7948dbbf2446a3533433e370a814cd05",
+      "git_blob": "6b3d092df5dbd9c0f334040fe956a5f18ff57c87",
+      "credit": null,
+      "matches_pinned_source": true
+    },
+    {
+      "path": "assets/mekanism/textures/block/models/ports_led.png",
+      "sha256": "ae50149c45f0c6ce83ade02c36d92ceb641a80e6cda8250b81580783045331f0",
+      "git_blob": "df74bc955e3346d7d88c480714298ba933ccfb54",
+      "credit": null,
+      "matches_pinned_source": true
+    }
+  ]
+}
