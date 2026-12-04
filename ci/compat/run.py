@@ -47,7 +47,9 @@ def case(m,a,f="47.4.10",app=False,jei=False):
     return dict(mek=m["version"],ae2=a["version"],forge=f,appmek=app,jei=jei)
 stage=sys.argv[1] if len(sys.argv)>1 else "baseline"
 cases=[case(baseM,baseA)]
-if stage=="endpoints":
+if stage=="smoke":
+    cases=[case(mek[0],ae[0]),case(baseM,baseA),case(mek[-1],ae[-1],ff[-1])]
+elif stage=="endpoints":
     cases=[case(m,a,f,app,j) for m in [mek[0],baseM,mek[-1]] for a in [ae[0],baseA,ae[-1]] for f in [ff[0],ff[-1]] for app,j in [(False,False),(True,False),(False,True),(True,True)]]
 elif stage=="releases":
     cases=[case(m,baseA) for m in mek]+[case(baseM,a) for a in ae]+[case(baseM,baseA,f) for f in ff]
@@ -77,6 +79,7 @@ for index,c in enumerate(cases):
         if c["jei"]: deps+=resolve(catalog["jei"][0])
         deps=list(dict.fromkeys(deps))
         metadata=[inspect(x) for x in deps]
+        result["dependencies"]=metadata
         (evidence/"dependencies.json").write_text(json.dumps(metadata,indent=2))
         forge=c["forge"]
         installation=CACHE/("forge-"+forge)

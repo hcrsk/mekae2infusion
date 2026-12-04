@@ -40,3 +40,16 @@ catalog["appmek"]=[dict(version="1.4.2",file=dict(url=asset["browser_download_ur
 (OUT/"appmek-release.json").write_text(json.dumps(release,indent=2))
 (OUT/"catalog.json").write_text(json.dumps(catalog,indent=2))
 print("RESOLVED_APPMEK",json.dumps(catalog["appmek"]))
+
+readme=get("https://raw.githubusercontent.com/moyanj/mekae2infusion/main/README.md")
+(OUT/"upstream-README.md").write_bytes(readme)
+(OUT/"upstream-README.sha256").write_text(hashlib.sha256(readme).hexdigest()+"\n")
+for name,url in [
+    ("ae2","https://modmaven.dev/appeng/appliedenergistics2-forge/maven-metadata.xml"),
+    ("mek","https://modmaven.dev/mekanism/Mekanism/maven-metadata.xml")]:
+    try:
+        data=get(url);(OUT/(name+"-maven-metadata.xml")).write_bytes(data)
+        numbers=[x.text for x in ET.fromstring(data).findall("./versioning/versions/version")]
+        print("MAVEN_PUBLISHED",name,json.dumps(numbers))
+    except Exception as e:
+        print("MAVEN_INVENTORY_UNAVAILABLE",name,str(e))

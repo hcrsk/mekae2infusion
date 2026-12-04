@@ -56,8 +56,8 @@ public class CompatibilityHarness {
             converter.getEnergyContainer().setEnergy(converter.getEnergyContainer().getMaxEnergy());
             initialEnergy = converter.getEnergyContainer().getEnergy().copy();
             converter.getInventorySlots(null).get(0).setStack(new ItemStack(Items.COAL, 1));
-            // A real AE2 provider points at the converter's default BACK item input.
-            var providerPos = pos.relative(converter.getDirection().getOpposite());
+            // A real AE2 provider points at the converter's default FRONT item input.
+            var providerPos = pos.relative(converter.getDirection());
             var block = ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation("ae2","pattern_provider"));
             check(block != null, "AE2 pattern provider not registered");
             world.setBlockAndUpdate(providerPos,block.defaultBlockState());
