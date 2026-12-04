@@ -18,6 +18,7 @@ jobs:
       - name: Reproduce actual merge conflict
         shell: bash
         run: |
+          set +e
           set -uo pipefail
           mkdir merge-evidence
           git fetch https://github.com/moyanj/mekae2infusion.git 65d6e3646c4a9689d65f7dd17b11c9ca73494517
