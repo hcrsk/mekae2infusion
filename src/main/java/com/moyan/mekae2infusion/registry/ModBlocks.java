@@ -29,7 +29,7 @@ public final class ModBlocks {
 
     public static final BlockRegistryObject<InfusionConverterBlock, BlockItem> INFUSION_CONVERTER = REGISTER.register("infusion_converter",
           () -> new InfusionConverterBlock(INFUSION_CONVERTER_MACHINE,
-                BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(4.0F, 6.0F)));
+                BlockBehaviour.Properties.of().mapColor(MapColor.METAL).noOcclusion().strength(4.0F, 6.0F)));
 
     private ModBlocks() {
     }
