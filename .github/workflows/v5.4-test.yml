@@ -1,0 +1,74 @@
+name: V5.4 isolated build verification
+on:
+  push:
+    branches: ['ci/infusion-v5.4-persistence']
+permissions:
+  contents: read
+jobs:
+  forge-build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Verify V5.3 visuals unchanged
+        run: |
+          mkdir -p ci-evidence
+          git diff --exit-code feba8d477c984cbdd6896586efe5f51b821cf33a -- src/main/resources/assets
+          grep -F '.noOcclusion()' src/main/java/com/moyan/mekae2infusion/registry/ModBlocks.java
+          grep -F 'gradle-8.8-bin.zip' gradle/wrapper/gradle-wrapper.properties
+          java -version 2>&1 | tee ci-evidence/java.txt
+          bash ./gradlew --no-daemon --version | tee ci-evidence/gradle.txt
+          git rev-parse HEAD > ci-evidence/source-commit.txt
+      - name: Build and reobfuscate
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash ./gradlew --no-daemon --console=plain --stacktrace clean build reobfJar -Pmekanism_version=10.4.16.80 2>&1 | tee ci-evidence/build.log
+      - name: Verify packaged assets
+        run: |
+          python3 - <<'PY'
+          import pathlib, zipfile, hashlib, json
+          jar, = pathlib.Path('build/libs').glob('*.jar')
+          with zipfile.ZipFile(jar) as z:
+              assert z.testzip() is None
+              assets = {}
+              for p in pathlib.Path('src/main/resources/assets').rglob('*'):
+                  if p.is_file():
+                      n = p.relative_to('src/main/resources').as_posix()
+                      assert z.read(n) == p.read_bytes(), n
+                      assets[n] = hashlib.sha256(z.read(n)).hexdigest()
+              assert len(assets) == 15
+              assert len([n for n in z.namelist() if n.endswith('.class')]) == 13
+          report = {'jar': str(jar), 'sha256': hashlib.sha256(jar.read_bytes()).hexdigest(), 'unchanged_v52_assets': assets, 'in_game_tests': 'NOT RUN'}
+          pathlib.Path('ci-evidence/package-report.json').write_text(json.dumps(report, indent=2))
+          print(json.dumps(report, indent=2))
+          PY
+          sha256sum build/libs/*.jar > ci-evidence/SHA256SUMS
+      - name: Headless real-world persistence and conservation tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p src/main/java/com/moyan/mekae2infusion/test
+          cp ci/V54PersistenceTests.java src/main/java/com/moyan/mekae2infusion/test/
+          mkdir -p run-data
+          echo eula=true > run-data/eula.txt
+          mkdir -p run
+          echo eula=true > run/eula.txt
+          bash ./gradlew --no-daemon --console=plain --stacktrace runGameTestServer -Pmekanism_version=10.4.16.80 2>&1 | tee ci-evidence/gametest.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: infusion-v5.4-test-jar-and-evidence
+          path: |
+            build/libs/*.jar
+            ci-evidence/
+            run/gametest-results.xml
+            run/logs/latest.log
+          retention-days: 30
