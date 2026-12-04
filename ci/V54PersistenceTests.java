@@ -70,7 +70,7 @@ public class V54PersistenceTests {
         tile.getConfig().getConfig(TransmissionType.INFUSION).setEjecting(true);
         tile.getEjector().setStrictInput(true);
         tile.getEjector().setOutputColor(EnumColor.RED);
-        tile.getEjector().setInputColor(RelativeSide.BACK, EnumColor.BLUE);
+        tile.getEjector().setInputColor(RelativeSide.BACK, EnumColor.values()[1]);
         CompoundTag expected = tile.saveWithoutMetadata();
 
         for (int cycle = 0; cycle < 8; cycle++) {
@@ -96,6 +96,8 @@ public class V54PersistenceTests {
             h.assertTrue(carried.is(block.asItem()) && carried.getCount() == 1, "Wrong machine count");
             checkData(h, expected, carried.getOrCreateTag().getCompound("mekData"), "carried item");
             drops.get(0).discard();
+            pos = h.absolutePos(new BlockPos(1 + cycle % 2, 2, 1));
+            world.setBlockAndUpdate(pos.below(), Blocks.STONE.defaultBlockState());
             // The real BlockItem placement path must consume the only carried item.
             player.setItemInHand(InteractionHand.MAIN_HAND, carried);
             var hit = new BlockHitResult(Vec3.atCenterOf(pos.below()).add(0, 0.5, 0),
