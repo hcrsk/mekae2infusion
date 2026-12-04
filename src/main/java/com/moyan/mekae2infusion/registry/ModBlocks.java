@@ -11,7 +11,7 @@ import mekanism.common.content.blocktype.BlockTypeTile;
 import mekanism.common.registration.impl.BlockDeferredRegister;
 import mekanism.common.registration.impl.BlockRegistryObject;
 import java.util.Set;
-import net.minecraft.world.item.BlockItem;
+import mekanism.common.item.block.machine.ItemBlockMachine;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -27,9 +27,9 @@ public final class ModBlocks {
           .with(new AttributeStateFacing(), Attributes.ACTIVE_LIGHT, Attributes.INVENTORY, Attributes.SECURITY, Attributes.REDSTONE, Attributes.COMPARATOR)
           .build();
 
-    public static final BlockRegistryObject<InfusionConverterBlock, BlockItem> INFUSION_CONVERTER = REGISTER.register("infusion_converter",
+    public static final BlockRegistryObject<InfusionConverterBlock, ItemBlockMachine> INFUSION_CONVERTER = REGISTER.register("infusion_converter",
           () -> new InfusionConverterBlock(INFUSION_CONVERTER_MACHINE,
-                BlockBehaviour.Properties.of().mapColor(MapColor.METAL).noOcclusion().strength(4.0F, 6.0F)));
+                BlockBehaviour.Properties.of().mapColor(MapColor.METAL).noOcclusion().strength(4.0F, 6.0F)), ItemBlockMachine::new);
 
     private ModBlocks() {
     }
