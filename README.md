@@ -34,13 +34,26 @@ This mod provides an **Infusion Converter** block that converts items into Mekan
 
 ### Version Compatibility
 
-**Mekanism 10.4.x series** (1.20.1):
-- ✅ Supports 10.4.0 to 10.4.16.80 (all versions)
-- Version range: `[10.4,10.5)`
+The baseline versions above are the build/test reference. The declared loader ranges
+are Mekanism `[10.4,10.5)` and AE2 `[15,16)`; these ranges do not guarantee that
+every published dependency combination works.
 
-**AE2 15.x series** (1.20.1):
-- ✅ Supports 15.0.0 to 15.4.10 (all versions)
-- Version range: `[15,16)`
+- The original V5.4 production JAR passed 153 of 157 selected server configurations.
+  This update fixes the confirmed Mekanism 10.4.7.42 registration API incompatibility;
+  exact consolidated-binary results and controls are tracked in the report below.
+- AE2 15.2.14 has a reproducible startup/mixin failure even without this add-on;
+  use a dependency release that starts correctly (15.2.15 fixes its build problem).
+- AE2 15.0.0-alpha is below this add-on's unchanged `[15,16)` range.
+  AE2 15.0.5-beta requires Forge `[47.0.1,47.1.3]`, incompatible with the
+  Forge 47.4.10+ test baseline. Prereleases are not automatically supported.
+- Install AE2's required transitive dependencies: AE2 15.4.9 requires GuideME
+  `[20.1.7,20.2.0)`; the matrix uses GuideME 20.1.13.
+- Coverage is selected endpoints and individual release sweeps, not the full
+  Cartesian product. Client JEI/GUI/rendering and the full crafting CPU cycle
+  are not validated by these server tests.
+
+See [compatibility evidence and limitations](docs/compatibility-investigation.md)
+for exact exceptions, dependency requirements, upstream/no-add-on controls and CI links.
 
 > ⚠️ **Note**: Mekanism 10.5.x is for Minecraft 1.20.4 (NeoForge), 10.6.x is for Minecraft 1.21 (NeoForge). This mod only supports Minecraft 1.20.1.
 
