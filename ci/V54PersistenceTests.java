@@ -59,8 +59,10 @@ public class V54PersistenceTests {
         tile.getComponent().addUpgrades(Upgrade.SPEED, 3);
         tile.getComponent().addUpgrades(Upgrade.ENERGY, 4);
         tile.getInventorySlots(null).get(0).setStack(new ItemStack(Items.COAL, 7));
-        tile.getInventorySlots(null).get(1).setStack(new ItemStack(Items.STICK, 2));
-        tile.getInventorySlots(null).get(2).setStack(new ItemStack(Items.REDSTONE, 5));
+        tile.getInventorySlots(null).get(1).setStack(new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("mekanism", "basic_chemical_tank"))));
+        tile.getInventorySlots(null).get(2).setStack(new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("mekanism", "energy_tablet"))));
+        tile.getComponent().getUpgradeSlot().setStack(new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("mekanism", "speed_upgrade")), 2));
+        tile.getComponent().getUpgradeOutputSlot().setStack(new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("mekanism", "energy_upgrade"))));
         tile.getEnergyContainer().setEnergy(FloatingLong.create(12345));
         tile.infusionTank.setStack(new InfusionStack(MekanismInfuseTypes.CARBON.get(), 321));
         tile.getConfig().getConfig(TransmissionType.ITEM).setDataType(DataType.NONE, RelativeSide.FRONT);
