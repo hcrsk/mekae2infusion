@@ -1,0 +1,65 @@
+name: Investigate four compatibility failures
+on:
+  push:
+    branches: ['ci/compatibility-matrix']
+    paths: ['ci/investigate/**', '.github/workflows/compat-investigate.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  controls:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: moyanj/mekae2infusion
+          ref: 769d18ae14a134a1465dc0957b31dae088d5a157
+          path: control
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: compat-harness-forge-47.4.10-v1
+      - uses: actions/download-artifact@v4
+        with:
+          name: compatibility-prepared
+          run-id: 47320375687
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: compatibility-confirm-*
+          run-id: 47326210275
+          github-token: ${{ github.token }}
+          path: old-evidence/retest
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: compatibility-releases-*
+          run-id: 47320375687
+          github-token: ${{ github.token }}
+          path: old-evidence/releases
+      - name: Build original upstream control
+        run: bash ./gradlew --no-daemon --console=plain build reobfJar -Pmekanism_version=10.4.16.80
+        working-directory: control
+      - name: Exact logs and native control launches
+        run: python3 ci/investigate/controls.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: four-failures-control-evidence
+          path: |
+            compat-evidence/
+            control/build/libs/*.jar
+          retention-days: 30
