@@ -16,6 +16,7 @@ for name,project in [("mek","mekanism"),("ae2","ae2"),("appmek","applied-mekanis
     for v in vv:
         n=v["version_number"]
         if name=="mek" and not re.search(r"10\.4\.",n): continue
+        if name=="ae2" and tuple(map(int,re.findall(r"\d+",n))) > (15,4,10): continue
         if name=="ae2" and not re.match(r"(?:forge-)?15\.",n): continue
         if name=="appmek" and "1.4.2" not in n: continue
         if name=="jei" and "15.2.0.27" not in n: continue
@@ -30,3 +31,12 @@ catalog["forge"]=sorted(set(forge),key=lambda x:tuple(map(int,x.split("."))))
 catalog["source"]="https://github.com/moyanj/mekae2infusion/blob/main/README.md"
 (OUT/"catalog.json").write_text(json.dumps(catalog,indent=2))
 print(json.dumps({k:[v["version"] for v in vs] if k in ("mek","ae2","appmek","jei") else vs for k,vs in catalog.items()},indent=2))
+
+# Applied Mekanistics 1.4.2 is not returned by the Forge-filtered Modrinth query.
+# Resolve the official GitHub release instead; inspect the downloaded mods.toml below.
+release=json.loads(get("https://api.github.com/repos/AppliedEnergistics/Applied-Mekanistics/releases/tags/1.4.2"))
+asset=next(a for a in release["assets"] if a["name"]=="Applied-Mekanistics-1.4.2.jar")
+catalog["appmek"]=[dict(version="1.4.2",file=dict(url=asset["browser_download_url"],filename=asset["name"],hashes={}),dependencies=[],source=release["html_url"])]
+(OUT/"appmek-release.json").write_text(json.dumps(release,indent=2))
+(OUT/"catalog.json").write_text(json.dumps(catalog,indent=2))
+print("RESOLVED_APPMEK",json.dumps(catalog["appmek"]))

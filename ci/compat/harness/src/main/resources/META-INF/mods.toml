@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="compat_harness"
+version="1.0"
+displayName="Isolated V5.4 Compatibility Tests"
+[[dependencies.compat_harness]]
+modId="mekae2infusion"
+mandatory=true
+versionRange="[0,)"
+ordering="AFTER"
+side="SERVER"
