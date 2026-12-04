@@ -1,0 +1,23 @@
+[
+  {
+    "mek": "10.4.15.75",
+    "ae2": "15.2.14",
+    "forge": "47.4.10",
+    "appmek": false,
+    "jei": false
+  },
+  {
+    "mek": "10.4.15.75",
+    "ae2": "15.0.3-alpha",
+    "forge": "47.4.10",
+    "appmek": false,
+    "jei": false
+  },
+  {
+    "mek": "10.4.7.42",
+    "ae2": "15.4.9",
+    "forge": "47.4.10",
+    "appmek": false,
+    "jei": false
+  }
+]
