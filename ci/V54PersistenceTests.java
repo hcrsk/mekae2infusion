@@ -48,6 +48,16 @@ public class V54PersistenceTests {
     private static void roundTrip(GameTestHelper h, boolean wrench) {
         var world = h.getLevel();
         var player = FakePlayerFactory.getMinecraft(world);
+        // GameTestServer has no Mojang profile cache; seed Forge's normal name cache
+        // for its synthetic player, as a real login would do on a regular server.
+        try {
+            var setUsername = net.minecraftforge.common.UsernameCache.class.getDeclaredMethod(
+                  "setUsername", java.util.UUID.class, String.class);
+            setUsername.setAccessible(true);
+            setUsername.invoke(null, player.getUUID(), player.getGameProfile().getName());
+        } catch (ReflectiveOperationException e) {
+            throw new RuntimeException("Cannot initialize the GameTest player's username cache", e);
+        }
         player.setGameMode(GameType.SURVIVAL);
         var block = ModBlocks.INFUSION_CONVERTER.getBlock();
         h.assertTrue(block.asItem().getMaxStackSize() == 1, "Machines must not stack");
