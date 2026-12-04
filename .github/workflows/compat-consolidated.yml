@@ -1,0 +1,134 @@
+name: Consolidated exact JAR compatibility
+on:
+  push:
+    branches: ['ci/compatibility-matrix']
+    paths: ['ci/consolidated/**', '.github/workflows/compat-consolidated.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: consolidated-exact-jar
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: d985e82d2d5cf86557ba7b4c73966cc7b57842bd
+          path: production-source
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: compat-harness-forge-47.4.10-v1
+      - uses: actions/download-artifact@v4
+        with:
+          name: compatibility-prepared
+          run-id: 47320375687
+          github-token: ${{ github.token }}
+      - name: Verify accepted visuals, dependency ranges and production scope
+        working-directory: production-source
+        run: |
+          git diff --exit-code 65d6e3646c4a9689d65f7dd17b11c9ca73494517 -- src/main/resources/assets src/main/resources/META-INF/LICENSE-Mekanism.txt src/main/resources/META-INF/NOTICE-Mekanism.txt build.gradle src/main/resources/META-INF/mods.toml
+          grep -F '.noOcclusion()' src/main/java/com/moyan/mekae2infusion/registry/ModBlocks.java
+          grep -F 'ItemBlockMachine::new' src/main/java/com/moyan/mekae2infusion/registry/ModBlocks.java
+          test ! -d ci
+      - name: Build consolidated production JAR once
+        working-directory: production-source
+        run: |
+          set -o pipefail
+          bash ./gradlew --no-daemon --console=plain --stacktrace clean build reobfJar -Pmekanism_version=10.4.16.80 2>&1 | tee ../consolidated-build.log
+      - name: Pin production and unchanged harness bytes
+        run: python3 ci/consolidated/prepare.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: consolidated-prepared
+          path: |
+            production.jar
+            consolidated-manifest.json
+            consolidated-build.log
+            compat-evidence/catalog.json
+            ci/compat/harness/build/libs/*.jar
+          retention-days: 30
+  matrix:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        stage: [endpoints, releases]
+        shard: [0, 1, 2, 3]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    env:
+      COMPAT_SHARD: ${{ matrix.shard }}
+      COMPAT_SHARDS: '4'
+      COMPAT_CASE_LIMIT: '24'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/download-artifact@v4
+        with:
+          name: consolidated-prepared
+      - name: Assert frozen binary and run exact original coverage
+        run: |
+          python3 -c 'import json,hashlib,pathlib; m=json.loads(pathlib.Path("consolidated-manifest.json").read_text()); assert hashlib.sha256(pathlib.Path("production.jar").read_bytes()).hexdigest()==m["production_sha256"]'
+          python3 ci/consolidated/run.py ${{ matrix.stage }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: consolidated-results-${{ matrix.stage }}-${{ matrix.shard }}
+          path: compat-evidence/
+          retention-days: 30
+  aggregate:
+    needs: [prepare, matrix]
+    if: always() && needs.prepare.result == 'success'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: consolidated-prepared
+          path: prepared
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: consolidated-results-*
+          path: results
+      - name: Require 157 unique cases and no unexpected outcomes
+        run: python3 ci/consolidated/aggregate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: consolidated-final-report
+          path: consolidated-results.json
+          retention-days: 30
