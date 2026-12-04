@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=north": {
+    "active=false,facing=north": {
       "model": "mekae2infusion:block/infusion_converter"
     },
-    "facing=south": {
-      "model": "mekae2infusion:block/infusion_converter",
-      "y": 180
+    "active=true,facing=north": {
+      "model": "mekae2infusion:block/infusion_converter_active"
     },
-    "facing=east": {
+    "active=false,facing=east": {
       "model": "mekae2infusion:block/infusion_converter",
       "y": 90
     },
-    "facing=west": {
+    "active=true,facing=east": {
+      "model": "mekae2infusion:block/infusion_converter_active",
+      "y": 90
+    },
+    "active=false,facing=south": {
       "model": "mekae2infusion:block/infusion_converter",
+      "y": 180
+    },
+    "active=true,facing=south": {
+      "model": "mekae2infusion:block/infusion_converter_active",
+      "y": 180
+    },
+    "active=false,facing=west": {
+      "model": "mekae2infusion:block/infusion_converter",
+      "y": 270
+    },
+    "active=true,facing=west": {
+      "model": "mekae2infusion:block/infusion_converter_active",
       "y": 270
     }
   }

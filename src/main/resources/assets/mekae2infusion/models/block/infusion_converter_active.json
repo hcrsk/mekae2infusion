@@ -1,0 +1,6 @@
+{
+  "parent": "mekae2infusion:block/infusion_converter",
+  "textures": {
+    "elements": "mekae2infusion:block/v5_elements_active"
+  }
+}

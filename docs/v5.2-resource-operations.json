@@ -1,0 +1,91 @@
+[
+  {
+    "target": "v5_chemical_oxidizer.png",
+    "source": "assets/mekanism/textures/block/models/chemical_oxidizer.png",
+    "operation": "byte-for-byte copy"
+  },
+  {
+    "target": "v5_ports.png",
+    "source": "assets/mekanism/textures/block/models/ports.png",
+    "operation": "byte-for-byte copy"
+  },
+  {
+    "target": "v5_ports_large.png",
+    "source": "assets/mekanism/textures/block/models/ports_large.png",
+    "operation": "byte-for-byte copy"
+  },
+  {
+    "target": "v5_ports_large_led.png",
+    "source": "assets/mekanism/textures/block/models/ports_large_led.png",
+    "operation": "byte-for-byte copy"
+  },
+  {
+    "target": "v5_ports_led.png",
+    "source": "assets/mekanism/textures/block/models/ports_led.png",
+    "operation": "byte-for-byte copy"
+  },
+  {
+    "target": "v5_chemical_oxidizer_elements.png",
+    "source": "assets/mekanism/textures/block/models/chemical_oxidizer_elements.png",
+    "operation": "native atlas plus two front indicator pixels; side gauges removed"
+  },
+  {
+    "target": "v5_chemical_oxidizer_elements.png",
+    "source": "assets/mekanism/textures/block/models/metallurgic_infuser.png",
+    "crop": [
+      2,
+      2,
+      4,
+      3
+    ],
+    "destination": [
+      7,
+      13
+    ],
+    "scale": 1
+  },
+  {
+    "target": "v5_elements_active.png",
+    "source": "assets/mekanism/textures/block/models/metallurgic_infuser.png",
+    "crop": [
+      4,
+      4,
+      6,
+      5
+    ],
+    "destination": [
+      7,
+      13
+    ],
+    "scale": 1
+  },
+  {
+    "target": "v5_front_gauge.png",
+    "source": "assets/mekanism/textures/block/models/metallurgic_infuser.png",
+    "crop": [
+      10,
+      1,
+      14,
+      13
+    ],
+    "destination": [
+      1,
+      0
+    ],
+    "source_columns": [
+      10,
+      11,
+      11,
+      12,
+      13
+    ],
+    "blue_width": 3,
+    "scale": 1,
+    "surface": "tankNorth north face, now on right after X reflection"
+  },
+  {
+    "target": "v5_elements_active.png",
+    "source": "assets/mekanism/textures/block/models/chemical_oxidizer_elements.png",
+    "operation": "same native base atlas as inactive texture, with active Infuser indicator texels"
+  }
+]

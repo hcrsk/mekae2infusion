@@ -1,0 +1,15 @@
+Mekanism visual resources
+
+Source: Mekanism 1.20.1-10.4.16.80, release v1.20.1-10.4.16.80.
+Pinned source: https://github.com/mekanism/Mekanism/tree/95b03e838aa94128596db42154a1527048372999
+License: MIT; full text in LICENSE-Mekanism.txt in this directory.
+Models credit CyanideX; upstream README also credits CyanideX and Ridanisaurus for artwork.
+The addon retains its existing MIT license and author attribution.
+
+Adaptation: reflect Chemical Oxidizer geometry and face/cull/UV directions around x=8;
+correct eight UV density defects; remove side gauges; adapt the Injecting Factory
+rear port and LED; use Metallurgic Infuser gauge texels and two activity pixels.
+Gauge fill is decorative, not a live tank indicator.
+Model JSON from the donor JAR is semantically identical to the pinned source.
+All seven donor PNGs are byte-identical to the pinned source.
+See docs/mekanism-provenance.json and docs/v5.2-resource-operations.json.
